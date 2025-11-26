@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЗагранЭкспресс - Ускоренное оформление документов</title>
+    <!-- 🔥 ПРОСТОЙ ФАВИКОН ИЗ ЭМОДЗИ -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛂</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .contact-fast {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            position: relative;
+            text-decoration: none;
+            cursor: pointer;
+            min-height: auto;
+            z-index: 1001;
+        }
+
+        .contact-telegram {
+            background: linear-gradient(135deg, #0088cc, #00aced);
+            color: white;
+        }
+
+        .contact-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .contact-fast:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 🔥 ПОДСКАЗКИ ДЛЯ КНОПОК */
+        .contact-fast::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 1002;
+        }
+
+        .contact-fast::after {
+            content: '';
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 5px solid transparent;
+            border-left-color: rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .contact-fast:hover::before,
+        .contact-fast:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
+                ЗагранЭкспресс
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">Главная</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Услуги
+                        </a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item py-2" href="{{ url_for('services_zagran') }}">Загранпаспорта</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('services_rf') }}">Паспорта РФ</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('services_visa') }}">Визы</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('services_vnzh') }}">ВНЖ и карты</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('info') }}">Информация</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contact') }}">Контакты</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="{{ url_for('application') }}" class="btn btn-primary btn-sm px-3 btn-animated">
+                            Оформить заявку
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <main style="padding-top: 80px;">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-dark text-white mt-5">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>ЗагранЭкспресс</h5>
+                    <p>Ускоренное оформление документов в Москве</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>Телефон: {{ company_phone }}</p>
+                    <p>Email: {{ company_email }}</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-buttons">
+        <a href="https://t.me/{{ telegram_manager[1:] }}" target="_blank"
+           class="contact-fast contact-telegram"
+           data-tooltip="Написать в Telegram">
+            <i class="fab fa-telegram"></i>
+        </a>
+        <a href="https://wa.me/{{ whatsapp_number }}" target="_blank"
+           class="contact-fast contact-whatsapp"
+           data-tooltip="Написать в WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ПРОСТОЙ JS БЕЗ ПРЕЛОАДЕРА -->
+    <script>
+        // Простые анимации
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Сайт загружен!');
+
+            // Плавная прокрутка
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Анимации при скролле
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(30px)";
+                el.style.transition = "all 0.6s ease";
+                observer.observe(el);
+            });
+        });
+
+        // 🔥 ФИКС ДЛЯ БРАУЗЕРА - безопасная навигация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Безопасные обработчики для всех ссылок
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (link && link.href && !link.href.startsWith('javascript')) {
+                    // Проверяем, что ссылка ведет на наш сайт
+                    if (link.href.includes(window.location.origin) && !link.target) {
+                        e.preventDefault();
+
+                        // Плавный переход
+                        setTimeout(() => {
+                            window.location.href = link.href;
+                        }, 100);
+                    }
+                }
+            });
+
+            console.log('🚀 Сайт загружен безопасно!');
+        });
+
+        // 🔥 ФИКС ДЛЯ КНОПКИ ГЛАВНАЯ
+        document.querySelectorAll('a[href="/"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (window.location.pathname === '/') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

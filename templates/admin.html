@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">Админ-панель</li>
+        </ol>
+    </nav>
+
+    <!-- 🔔 БЛОК С УВЕДОМЛЕНИЯМИ -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">🔔 Уведомления о новых заявках</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4 class="text-primary">{{ new_apps_today }}</h4>
+                                <small class="text-muted">Новых заявок с сайта за сегодня</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4 class="text-info">{{ new_telegram_today }}</h4>
+                                <small class="text-muted">Новых заявок из Telegram за сегодня</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4 class="text-success">{{ new_contacts_today }}</h4>
+                                <small class="text-muted">Новых сообщений за сегодня</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4 class="text-danger">{{ pending_total }}</h4>
+                                <small class="text-muted">Всего необработанных</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if pending_total > 0 %}
+                    <div class="alert alert-info mt-3">
+                        <strong>💡 Внимание!</strong> У вас {{ pending_total }} необработанных заявок.
+                        <a href="#applications" class="alert-link">Перейти к обработке</a>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-success mt-3">
+                        <strong>✅ Отлично!</strong> Все заявки обработаны.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔔 БЛОК БЫСТРЫХ ДЕЙСТВИЙ -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">⚡ Быстрые действия</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <a href="#applications" class="btn btn-outline-primary w-100">
+                                📋 Заявки с сайта<br>
+                                <small>{{ apps_count }} всего</small>
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{{ url_for('admin_telegram_applications') }}" class="btn btn-outline-info w-100">
+                                🤖 Заявки из Telegram<br>
+                                <small>{{ telegram_count }} всего</small>
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="#contacts" class="btn btn-outline-success w-100">
+                                📧 Сообщения<br>
+                                <small>{{ contacts_count }} всего</small>
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{{ url_for('application') }}" target="_blank" class="btn btn-outline-warning w-100">
+                                👀 Тест формы<br>
+                                <small>Проверить заявку</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Админ-панель</h1>
+        <div>
+            <a href="{{ url_for('admin_telegram_applications') }}" class="btn btn-info me-2">
+                🤖 Заявки из Telegram
+            </a>
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-danger">Выйти</a>
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5>📋 Заявки с сайта</h5>
+                    <h2>{{ apps_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5>🤖 Заявки из Telegram</h5>
+                    <h2>{{ telegram_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5>📧 Сообщения</h5>
+                    <h2>{{ contacts_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <h5>📊 Всего</h5>
+                    <h2>{{ apps_count + telegram_count + contacts_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Заявки с сайта -->
+    <div class="card mb-5" id="applications">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">📋 Заявки с сайта</h4>
+            <span class="badge bg-light text-primary">{{ applications|length }}</span>
+        </div>
+        <div class="card-body">
+            {% if applications %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ФИО</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Услуга</th>
+                            <th>Регион</th>
+                            <th>Срок</th>
+                            <th>Дата</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr>
+                            <td>{{ app[0] }}</td>
+                            <td><strong>{{ app[1] }}</strong></td>
+                            <td>
+                                <a href="tel:{{ app[2] }}" class="text-decoration-none">
+                                    📞 {{ app[2] }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ app[3] }}" class="text-decoration-none">
+                                    📧 {{ app[3] }}
+                                </a>
+                            </td>
+                            <td><span class="badge bg-secondary">{{ app[4] }}</span></td>
+                            <td>{{ app[6] }}</td>
+                            <td>{{ app[5] }}</td>
+                            <td><small>{{ app[7] }}</small></td>
+                            <td>
+                                <a href="{{ url_for('delete_application', app_id=app[0]) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Удалить заявку?')">
+                                    🗑️
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">Заявок с сайта пока нет</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Сообщения обратной связи -->
+    <div class="card" id="contacts">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">📧 Сообщения обратной связи</h4>
+            <span class="badge bg-light text-success">{{ contacts|length }}</span>
+        </div>
+        <div class="card-body">
+            {% if contacts %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя</th>
+                            <th>Email</th>
+                            <th>Телефон</th>
+                            <th>Сообщение</th>
+                            <th>Дата</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contact in contacts %}
+                        <tr>
+                            <td>{{ contact[0] }}</td>
+                            <td><strong>{{ contact[1] }}</strong></td>
+                            <td>
+                                <a href="mailto:{{ contact[2] }}" class="text-decoration-none">
+                                    📧 {{ contact[2] }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="tel:{{ contact[3] }}" class="text-decoration-none">
+                                    📞 {{ contact[3] }}
+                                </a>
+                            </td>
+                            <td>{{ contact[4]|truncate(50) }}</td>
+                            <td><small>{{ contact[5] }}</small></td>
+                            <td>
+                                <a href="{{ url_for('delete_contact', contact_id=contact[0]) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Удалить сообщение?')">
+                                    🗑️
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">Сообщений пока нет</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+    <!-- 🔄 СКРИПТ АВТООБНОВЛЕНИЯ -->
+<script>
+// Автообновление каждые 10 секунд
+let autoRefreshEnabled = true;
+
+function startAutoRefresh() {
+    setInterval(() => {
+        if (autoRefreshEnabled) {
+            console.log('🔄 Автообновление админки...');
+            location.reload();
+        }
+    }, 10000); // 10 секунд
+}
+
+// Показываем уведомление о новых заявках
+function showNewApplicationNotification(count) {
+    if (count > 0) {
+        const notification = document.createElement('div');
+        notification.className = 'alert alert-warning alert-dismissible fade show';
+        notification.innerHTML = `
+            <strong>🆕 Новые заявки!</strong> Появилось ${count} новых заявок.
+            <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+        `;
+        document.querySelector('.container').prepend(notification);
+
+        // Вибрация если поддерживается
+        if (navigator.vibrate) {
+            navigator.vibrate(200);
+        }
+    }
+}
+
+// Запускаем при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    startAutoRefresh();
+
+    // Показываем время последнего обновления
+    const now = new Date();
+    console.log(`🕒 Последнее обновление: ${now.toLocaleTimeString()}`);
+
+    // Добавляем кнопку ручного обновления
+    const refreshBtn = document.createElement('button');
+    refreshBtn.className = 'btn btn-sm btn-outline-secondary ms-2';
+    refreshBtn.innerHTML = '🔄 Обновить';
+    refreshBtn.onclick = () => location.reload();
+
+    // Добавляем кнопку в заголовок
+    const header = document.querySelector('.d-flex.justify-content-between.align-items-center.mb-4 h1');
+    if (header) {
+        header.appendChild(refreshBtn);
+    }
+});
+
+// Останавливаем автообновление когда страница не активна
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+        autoRefreshEnabled = false;
+        console.log('⏸️ Автообновление приостановлено');
+    } else {
+        autoRefreshEnabled = true;
+        console.log('▶️ Автообновление возобновлено');
+    }
+});
+</script>
+{% endblock %}

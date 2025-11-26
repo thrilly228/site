@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('services') }}">Услуги</a></li>
+            <li class="breadcrumb-item active">Паспорта РФ</li>
+        </ol>
+    </nav>
+
+    <h1 class="text-center mb-5">📘 Паспорта РФ</h1>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-body text-center">
+                    <div class="mb-4" style="font-size: 64px;">📘</div>
+                    <h3>Паспорт гражданина РФ</h3>
+                    <p class="lead">Оформление и замена внутреннего паспорта РФ</p>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Услуги:</h5>
+                            <ul class="list-unstyled">
+                                <li>✓ Первичное получение в 14 лет</li>
+                                <li>✓ Замена в 20 и 45 лет</li>
+                                <li>✓ Восстановление при утере</li>
+                                <li>✓ Замена при смене фамилии</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Особенности:</h5>
+                            <ul class="list-unstyled">
+                                <li>✅ Официальное оформление</li>
+                                <li>✅ Ускоренные сроки</li>
+                                <li>✅ Помощь в сборе документов</li>
+                                <li>✅ Сопровождение в УВМ</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h4>Стоимость: по запросу</h4>
+                        <p class="mb-0">Точная цена зависит от срочности и типа услуги</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{{ url_for('application') }}" class="btn btn-primary btn-lg me-3">Оформить заявку</a>
+                        <a href="{{ url_for('contact') }}" class="btn btn-outline-primary btn-lg">Узнать цену</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('services') }}">Услуги</a></li>
+            <li class="breadcrumb-item active">Визы</li>
+        </ol>
+    </nav>
+
+    <h1 class="text-center mb-5">🌍 Визы</h1>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h4>🇪🇺 Европа</h4>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>🇫🇷 Франция - по запросу</li>
+                        <li>🇪🇸 Испания - по запросу</li>
+                        <li>🇮🇹 Италия - по запросу</li>
+                        <li>🇩🇪 Германия - по запросу</li>
+                        <li>🇬🇷 Греция - по запросу</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-info text-white">
+                    <h4>🌎 Другие страны</h4>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li>🇺🇸 США - по запросу</li>
+                        <li>🇬🇧 Англия - по запросу</li>
+                        <li>🇨🇳 Китай - по запросу</li>
+                        <li>🇯🇵 Япония - по запросу</li>
+                        <li>🇦🇪 ОАЭ - по запросу</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body text-center">
+            <h4>Полный комплекс услуг по оформлению виз</h4>
+            <p>Мы поможем с подготовкой всех документов, записью в консульство и получением визы</p>
+
+            <div class="mt-4">
+                <a href="{{ url_for('application') }}" class="btn btn-primary btn-lg me-3">Оформить заявку</a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-primary btn-lg">Консультация</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

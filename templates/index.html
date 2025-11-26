@@ -1,0 +1,165 @@
+<!-- index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section text-white">
+    <div class="parallax-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="floating-elements">
+        <div class="floating-element" style="top:20%; left:10%;">🛂</div>
+        <div class="floating-element" style="top:60%; left:80%; animation-delay: -2s;">📘</div>
+        <div class="floating-element" style="top:40%; left:70%; animation-delay: -5s;">🌍</div>
+        <div class="floating-element" style="top:80%; left:20%; animation-delay: -7s;">🏝️</div>
+    </div>
+
+    <div class="container position-relative" style="z-index: 10;">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4" style="text-shadow: 0 0 30px rgba(201,169,110,0.5);">
+                    ЗАГРАН<span style="color: var(--gold);">ЭКСПРЕСС</span>
+                </h1>
+                <p class="lead mb-4" style="font-size: 1.3rem; opacity: 0.9;">
+                    Быстро оформляем загранпаспорта, Паспорта РФ, Визы, ВНЖ, Карты Ин. Банков
+                </p>
+                <div class="mt-4">
+                    <a href="/application" class="btn glass-btn neon-glow btn-lg me-3 mb-2">
+                        Оформить заявку
+                    </a>
+                    <a href="/services" class="btn btn-outline-light btn-lg mb-2">
+                        Наши услуги
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                <div class="text-center">
+                    <div class="passport-image-container">
+                        <img src="{{ url_for('static', filename='images/1.png') }}"
+                             alt="Загранпаспорт"
+                             class="passport-image img-fluid"
+                             onerror="this.style.display='none'">
+                    </div>
+                    <div class="passport-placeholder" style="display: none;">
+                        <div style="font-size: 120px; color: var(--gold);">🛂</div>
+                        <p class="text-light mt-2">Официальное оформление документов</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container my-5">
+    <h2 class="text-center mb-5 fade-in">Наши услуги</h2>
+    <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-center border-0 shadow-sm service-card fade-in-up">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div style="font-size: 48px; color: #0d6efd;">🛂</div>
+                    <h4 class="text-primary">Загранпаспорта</h4>
+                    <p class="text-muted flex-grow-1">Биометрические на 10 лет и обычные на 5 лет для взрослых и детей</p>
+                    <a href="{{ url_for('services_zagran') }}" class="btn btn-outline-primary mt-auto btn-animated">Подробнее</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-center border-0 shadow-sm service-card fade-in-up">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div style="font-size: 48px; color: #198754;">📘</div>
+                    <h4 class="text-success">Паспорта РФ</h4>
+                    <p class="text-muted flex-grow-1">Внутренние паспорта, замена по возрасту, утере или смене фамилии</p>
+                    <a href="{{ url_for('services_rf') }}" class="btn btn-outline-success mt-auto btn-animated">Подробнее</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-center border-0 shadow-sm service-card fade-in-up">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div style="font-size: 48px; color: #fd7e14;">🌍</div>
+                    <h4 class="text-warning">Визы</h4>
+                    <p class="text-muted flex-grow-1">Оформление виз в Европу, США, Англию и другие страны мира</p>
+                    <a href="{{ url_for('services_visa') }}" class="btn btn-outline-warning mt-auto btn-animated">Подробнее</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 text-center border-0 shadow-sm service-card fade-in-up">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div style="font-size: 48px; color: #6f42c1;">🏝️</div>
+                    <h4 class="text-purple">ВНЖ и карты</h4>
+                    <p class="text-muted flex-grow-1">Вид на жительство, банковские карты за рубежом, международные счета</p>
+                    <a href="{{ url_for('services_vnzh') }}" class="btn btn-outline-purple mt-auto btn-animated">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-6 mx-auto">
+            <div class="card text-center fade-in-up">
+                <div class="card-body p-4">
+                    <div style="font-size: 48px;">🧮</div>
+                    <h4 class="text-primary">Калькулятор стоимости</h4>
+                    <p class="text-muted">Рассчитайте точную стоимость услуги онлайн</p>
+                    <a href="{{ url_for('calculator') }}" class="btn btn-primary btn-lg mt-3 btn-animated">
+                        Рассчитать стоимость
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let loadingTimeout;
+
+function startLoadingTimer() {
+    loadingTimeout = setTimeout(() => {
+        document.getElementById('globalLoading').style.display = 'flex';
+        setTimeout(() => {
+            document.getElementById('globalLoading').style.opacity = '1';
+        }, 10);
+    }, 1000);
+}
+
+function stopLoadingTimer() {
+    clearTimeout(loadingTimeout);
+    document.getElementById('globalLoading').style.opacity = '0';
+    setTimeout(() => {
+        document.getElementById('globalLoading').style.display = 'none';
+    }, 500);
+}
+
+startLoadingTimer();
+
+window.addEventListener('load', function() {
+    stopLoadingTimer();
+});
+
+if (document.readyState === 'complete') {
+    stopLoadingTimer();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const links = document.querySelectorAll('a');
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            if (this.getAttribute('href') && !this.getAttribute('href').startsWith('#') &&
+                !this.getAttribute('href').startsWith('tel:') &&
+                !this.getAttribute('href').startsWith('mailto:') &&
+                !this.getAttribute('target')) {
+                startLoadingTimer();
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

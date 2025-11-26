@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="text-center mb-0">Калькулятор стоимости</h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Тип документа:</label>
+                            <select class="form-select" id="docType">
+                                <option value="passport_10">Загранпаспорт на 10 лет</option>
+                                <option value="passport_5">Загранпаспорт на 5 лет</option>
+                                <option value="passport_rf">Паспорт РФ</option>
+                                <option value="visa">Виза</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Срочность:</label>
+                            <select class="form-select" id="urgency">
+                                <option value="standard">Стандарт (15-20 дней)</option>
+                                <option value="express">Экспресс (7-14 дней)</option>
+                                <option value="urgent">Срочно (3-6 дней)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Регион:</label>
+                            <select class="form-select" id="region">
+                                <option value="moscow">Москва и МО</option>
+                                <option value="other">Другие регионы</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Возраст:</label>
+                            <select class="form-select" id="age">
+                                <option value="adult">Взрослый (от 18 лет)</option>
+                                <option value="child_14_18">Подросток (14-18 лет)</option>
+                                <option value="child_under_14">Ребенок (до 14 лет)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h4>Примерная стоимость:</h4>
+                            <h2 class="text-primary" id="calculatedPrice">0 ₽</h2>
+                            <p class="text-muted mb-0" id="priceNote">+ госпошлина оплачивается отдельно</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('application') }}" class="btn btn-accent btn-lg">Оформить заявку</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+{% endblock %}

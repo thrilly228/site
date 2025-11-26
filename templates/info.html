@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-5">Информация об услуге</h1>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>Какие документы нужны?</h3>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Для взрослых:</h5>
+                            <ul>
+                                <li>Паспорт РФ</li>
+                                <li>Действующий загранпаспорт (при наличии)</li>
+                                <li>Военный билет (для мужчин до 30 лет)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Для детей:</h5>
+                            <ul>
+                                <li>Свидетельство о рождении</li>
+                                <li>Паспорт РФ (если есть)</li>
+                                <li>Паспорт родителя</li>
+                                <li>Справка по форме 8 или выписка из домовой книги</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>Государственная пошлина</h3>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>Паспорт на 5 лет:</h5>
+                            <ul>
+                                <li>Взрослые: 2 000 ₽</li>
+                                <li>Дети до 14 лет: 1 000 ₽</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Паспорт на 10 лет:</h5>
+                            <ul>
+                                <li>Взрослые: 6 000 ₽</li>
+                                <li>Дети до 14 лет: 3 000 ₽</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="text-muted mt-3"><small>*Госпошлина оплачивается отдельно в банке или через Госуслуги</small></p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3>Часто задаваемые вопросы</h3>
+                    <div class="accordion mt-3" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Это официальное оформление?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, мы работаем официально через отделения УВМ. Мы помогаем ускорить процесс за счет правильной подготовки документов и знания процедур.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Нужно ли мне куда-то приходить?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, для подачи документов и получения паспорта необходимо личное присутствие в отделении УВМ.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Можно ли оформить паспорт не по месту прописки?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Да, можно оформить загранпаспорт в любом городе России независимо от места прописки.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

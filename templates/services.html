@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Главная</a></li>
+            <li class="breadcrumb-item active">Наши услуги</li>
+        </ol>
+    </nav>
+
+    <h1 class="text-center mb-5">Наши услуги</h1>
+
+    <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card premium-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="service-icon mb-3" style="font-size: 48px;">🛂</div>
+                    <h4>Загранпаспорта</h4>
+                    <p class="text-muted">Оформление загранпаспортов нового и старого образца</p>
+                    <a href="{{ url_for('services_zagran') }}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card premium-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="service-icon mb-3" style="font-size: 48px;">📘</div>
+                    <h4>Паспорта РФ</h4>
+                    <p class="text-muted">Внутренние паспорта РФ, замена по возрасту или утере</p>
+                    <a href="{{ url_for('services_rf') }}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card premium-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="service-icon mb-3" style="font-size: 48px;">🌍</div>
+                    <h4>Визы</h4>
+                    <p class="text-muted">Оформление виз в Европу, США, Англию и другие страны</p>
+                    <a href="{{ url_for('services_visa') }}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card premium-card h-100 text-center">
+                <div class="card-body p-4">
+                    <div class="service-icon mb-3" style="font-size: 48px;">🏝️</div>
+                    <h4>ВНЖ и карты</h4>
+                    <p class="text-muted">Вид на жительство, банковские карты за рубежом</p>
+                    <a href="{{ url_for('services_vnzh') }}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

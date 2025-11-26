@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('admin') }}">Админ-панель</a></li>
+            <li class="breadcrumb-item active">Заявки из Telegram</li>
+        </ol>
+    </nav>
+
+    <!-- 🔔 БЛОК С УВЕДОМЛЕНИЯМИ -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">🤖 Статистика Telegram заявок</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4 class="text-info">{{ applications|length }}</h4>
+                                <small class="text-muted">Всего заявок из Telegram</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4 class="text-success">{{ unique_users }}</h4>
+                                <small class="text-muted">Уникальных пользователей</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4 class="text-warning">{{ popular_services|length }}</h4>
+                                <small class="text-muted">Разных услуг заказано</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if applications %}
+                    <div class="mt-3">
+                        <h6>📊 Популярные услуги:</h6>
+                        {% for service, count in popular_services %}
+                        <span class="badge bg-secondary me-2 mb-2">{{ service }}: {{ count }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>🤖 Заявки из Telegram</h1>
+        <div>
+            <a href="{{ url_for('admin') }}" class="btn btn-primary me-2">
+                📋 Назад к заявкам с сайта
+            </a>
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-danger">Выйти</a>
+        </div>
+    </div>
+
+    <!-- Таблица заявок из Telegram -->
+    <div class="card">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">📋 Заявки из Telegram бота</h4>
+            <span class="badge bg-light text-info">{{ applications|length }}</span>
+        </div>
+        <div class="card-body">
+            {% if applications %}
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User ID</th>
+                            <th>Username</th>
+                            <th>ФИО</th>
+                            <th>Телефон</th>
+                            <th>Услуга</th>
+                            <th>Дата заявки</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr>
+                            <td>{{ app[0] }}</td>
+                            <td>
+                                <small class="text-muted">{{ app[1] or 'Не указан' }}</small>
+                            </td>
+                            <td>
+                                {% if app[2] %}
+                                    <a href="https://t.me/{{ app[2] }}" target="_blank" class="text-decoration-none">
+                                        @{{ app[2] }}
+                                    </a>
+                                {% else %}
+                                    <span class="text-muted">Не указан</span>
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ app[3] }}</strong></td>
+                            <td>
+                                <a href="tel:{{ app[4] }}" class="text-decoration-none">
+                                    📞 {{ app[4] }}
+                                </a>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">{{ app[5] }}</span>
+                            </td>
+                            <td>
+                                <small>{{ app[6] }}</small>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('delete_telegram_application', app_id=app[0]) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Удалить эту заявку из Telegram?')">
+                                    🗑️ Удалить
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <div style="font-size: 64px;">🤖</div>
+                <h4 class="text-muted">Заявок из Telegram пока нет</h4>
+                <p class="text-muted">Как только пользователи начнут оставлять заявки через бота, они появятся здесь.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Информация о боте -->
+    <div class="card mt-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">ℹ️ Информация о Telegram боте</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Статус бота:</h6>
+                    <span class="badge bg-success">Активен</span>
+                    <p class="mt-2 mb-1"><small>Бот принимает заявки и сохраняет их в эту панель</small></p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Ссылка на бота:</h6>
+                    <a href="https://t.me/your_bot_username" target="_blank" class="btn btn-outline-primary btn-sm">
+                        📲 Перейти к боту
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
